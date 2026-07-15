@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CommandLib\CommandLib.csproj" />
+    <!-- Библиотека реализаций собирается как зависимость и кладётся рядом,
+         но ссылки на неё в коде нет: команды подгружаются динамически. -->
+    <ProjectReference Include="..\FileSystemCommands\FileSystemCommands.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>
